@@ -8,22 +8,58 @@ public class Solution {
 
     public String everyOtherChar(String str) {
         //implement code here
-        return "";
+        String newString = "";
+        for (int i = 0; i < str.length(); i = i + 2) {
+            String charAdded = str.substring(i, i + 1);
+            if (charAdded.equals(" ") == false) {
+                newString = newString + charAdded;
+            }
+            
+        }
+        return newString;
     }
 
     public int halvingSteps(int num) {
         //implement code here
-        return 0;
+        int count = 0;
+        if (num <= 1) {
+            count = 0;
+    } else {
+       while (num != 1) {
+            num = num / 2;
+            count++;
+        }
+    }
+        return count;
     }
 
     public double factorial(int num) {
         //implement code here
-        return 0;
+        double result = num;
+        if (num > 0) {
+        for (int i = num - 1; i > 1; i--) {
+            result *= i;
+        }
+    } else if (num == 0) {
+        result = 1;
+    } else {
+        result = num;
+    }
+        return result;
     }
 
     public String rightTriangle(int rows, String symbol) {
         //implement code here
-        return "";
+        String resultant = "";
+        int columns = 1;
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns + i; j++) {
+                resultant = resultant + symbol;
+
+            }
+            resultant = resultant + "\n";
+        }
+        return resultant;
     }
 
 }
